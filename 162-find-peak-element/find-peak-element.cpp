@@ -1,17 +1,16 @@
 class Solution {
 public:
-    int findPeakElement(vector<int>& nums) {
-        int left=0,mid;
-        int right=nums.size()-1;
-        while(left<right){
-            mid=left+(right-left)/2;
-            if(nums[mid]<nums[mid+1]){
-                left=mid+1;
+    int findPeakElement(vector<int>& arr) {
+        int start=0,end=arr.size()-1,mid;
+        while(start<end){
+            mid=start+(end-start)/2;
+            if(arr[mid]<arr[mid+1]){
+                start=mid+1;
             }
             else{
-                right=mid;
+                end=mid;
             }
         }
-        return left;
+        return start;
     }
 };
