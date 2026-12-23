@@ -4,12 +4,13 @@ public:
         int start=0,end=arr.size()-1,ans,mid;
         while(start<=end){
             mid=start+(end-start)/2;
-            if(arr[mid]-mid-1>=k){
+            if(arr[mid]-mid-1<k){
                 ans=mid;
-                end=mid-1;
+                start=mid+1;
             }
             else{
-                start=mid+1;
+                
+                end=mid-1;
             }
         }
         return start+k;
